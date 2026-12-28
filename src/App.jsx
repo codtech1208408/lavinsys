@@ -42,20 +42,72 @@ export default function App() {
     defaultInterest: '',
   });
 
+  useEffect(() => {
+    if (!window.history.state?.page) {
+      window.history.replaceState(
+        { page: 'home', serviceId: 'it-consulting', modalOpen: false },
+        ''
+      );
+    }
+
+    const handlePopState = (event) => {
+      const state = event.state;
+      if (!state || !state.page) {
+        setCurrentPage('home');
+        setModal((prev) => ({ ...prev, open: false }));
+        return;
+      }
+      setCurrentPage(state.page);
+      if (state.serviceId) {
+        setSelectedServiceId(state.serviceId);
+      }
+      if (state.modalOpen && state.modal) {
+        setModal({ open: true, ...state.modal });
+      } else {
+        setModal((prev) => ({ ...prev, open: false }));
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const navigate = useCallback((page, serviceId = null) => {
     setCurrentPage(page);
     if (serviceId) {
       setSelectedServiceId(serviceId);
     }
+    setModal((prev) => (prev.open ? { ...prev, open: false } : prev));
+    window.history.pushState(
+      { page, serviceId: serviceId || selectedServiceId, modalOpen: false },
+      ''
+    );
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [selectedServiceId]);
 
   const openModal = useCallback((mode, title, defaultInterest = '') => {
     setModal({ open: true, mode, title, defaultInterest });
-  }, []);
+    const currentState = window.history.state || {
+      page: currentPage,
+      serviceId: selectedServiceId,
+    };
+    window.history.pushState(
+      {
+        ...currentState,
+        modalOpen: true,
+        modal: { mode, title, defaultInterest },
+      },
+      ''
+    );
+  }, [currentPage, selectedServiceId]);
 
   const closeModal = useCallback(() => {
-    setModal((prev) => ({ ...prev, open: false }));
+    if (window.history.state?.modalOpen) {
+      window.history.back();
+    } else {
+      setModal((prev) => ({ ...prev, open: false }));
+    }
   }, []);
 
   const openJobApply = useCallback(

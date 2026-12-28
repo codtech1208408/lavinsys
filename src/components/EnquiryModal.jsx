@@ -43,11 +43,11 @@ export function EnquiryModal({ modal, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4 bg-[#021024]/70 backdrop-blur-xs animate-fade-up"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-2.5 sm:p-4 bg-[#021024]/70 backdrop-blur-xs animate-fade-up"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-blue-100 overflow-hidden max-h-[92vh] overflow-y-auto"
+        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-blue-100 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top-left decorative cyan wave matching image copy 25.png */}
@@ -77,16 +77,16 @@ export function EnquiryModal({ modal, onClose }) {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="relative z-10 px-5 sm:px-6 pt-5 pb-6">
+        <div className="relative z-10 px-4 sm:px-6 pt-3.5 pb-4">
           {/* Header Icon + Contact Us */}
-          <div className="text-center mb-4">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F0F7FF] border border-[#D8EBFF] text-[#0D62C9] shadow-xs flex items-center justify-center mb-2.5">
-              <Mail className="w-6 h-6" />
+          <div className="text-center mb-2.5">
+            <div className="w-10 h-10 mx-auto rounded-2xl bg-[#F0F7FF] border border-[#D8EBFF] text-[#0D62C9] shadow-xs flex items-center justify-center mb-1.5">
+              <Mail className="w-5 h-5" />
             </div>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#062246]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#062246]">
               Contact Us
             </h3>
-            <p className="mt-1 text-xs text-slate-600 max-w-xs mx-auto leading-snug">
+            <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 max-w-xs mx-auto leading-snug">
               Share your requirements and our team will get back to you shortly.
             </p>
           </div>
@@ -112,10 +112,10 @@ export function EnquiryModal({ modal, onClose }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} className="space-y-2">
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-bold text-[#062246] mb-1">
+                <label className="block text-xs font-bold text-[#062246] mb-0.5">
                   Full Name <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -126,14 +126,14 @@ export function EnquiryModal({ modal, onClose }) {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Enter your full name"
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
                   />
                 </div>
               </div>
 
               {/* Mobile Number */}
               <div>
-                <label className="block text-xs font-bold text-[#062246] mb-1">
+                <label className="block text-xs font-bold text-[#062246] mb-0.5">
                   Mobile Number <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -144,14 +144,14 @@ export function EnquiryModal({ modal, onClose }) {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="Enter 10-digit mobile number"
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
                   />
                 </div>
               </div>
 
               {/* Email Address */}
               <div>
-                <label className="block text-xs font-bold text-[#062246] mb-1">
+                <label className="block text-xs font-bold text-[#062246] mb-0.5">
                   Email Address <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -162,17 +162,17 @@ export function EnquiryModal({ modal, onClose }) {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="Enter your email address"
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC]"
                   />
                 </div>
               </div>
 
               {/* Service Interested In (Auto-populated & Read-only) */}
               <div>
-                <label className="block text-xs font-bold text-[#062246] mb-1">
+                <label className="block text-xs font-bold text-[#062246] mb-0.5">
                   Service Interested In
                 </label>
-                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-[#BBD9FF] bg-[#EDF5FF] text-[#062246]">
+                <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-[#BBD9FF] bg-[#EDF5FF] text-[#062246]">
                   <div className="flex items-center gap-2 min-w-0">
                     <Layers className="w-4 h-4 text-[#0D62C9] shrink-0" />
                     <span className="text-xs sm:text-sm font-bold text-[#0D5CB6] truncate">
@@ -185,18 +185,18 @@ export function EnquiryModal({ modal, onClose }) {
 
               {/* Note / Requirements */}
               <div>
-                <label className="block text-xs font-bold text-[#062246] mb-1">
+                <label className="block text-xs font-bold text-[#062246] mb-0.5">
                   Note / Requirements
                 </label>
                 <div className="relative">
-                  <FileText className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <FileText className="w-4 h-4 text-slate-400 absolute left-3 top-2" />
                   <textarea
-                    rows={3}
+                    rows={2}
                     maxLength={500}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell us about your requirement..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC] resize-none"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#062246] focus:outline-none focus:border-[#0088CC] resize-none"
                   />
                 </div>
                 <div className="text-right text-[10px] text-slate-400 mt-0.5">
@@ -206,7 +206,7 @@ export function EnquiryModal({ modal, onClose }) {
 
               <button
                 type="submit"
-                className="w-full py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#00A8E8] via-[#0B6CD9] to-[#0044AA] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition-all cursor-pointer"
+                className="w-full py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#00A8E8] via-[#0B6CD9] to-[#0044AA] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" /> Submit Enquiry
               </button>
