@@ -163,15 +163,15 @@ export function InsightsPage() {
               onClick={() => setSelectedInsight(FEATURED_INSIGHT)}
               className="relative overflow-hidden rounded-2xl bg-[#03152E] text-white shadow-xl cursor-pointer group"
             >
-              <div className="absolute inset-y-0 right-0 w-[52%] sm:w-[48%] pointer-events-none">
+              <div className="absolute inset-y-0 right-0 w-[58%] sm:w-[56%] lg:w-[52%] flex justify-end pointer-events-none">
                 <img
                   src={FEATURED_INSIGHT.image}
                   alt={FEATURED_INSIGHT.title}
                   style={{
-                    maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 28%, black 65%)',
-                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 28%, black 65%)',
+                    maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 22%, black 44%)',
+                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 22%, black 44%)',
                   }}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  className="w-full sm:w-auto sm:max-w-full h-full object-cover object-right sm:object-contain sm:object-right group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
