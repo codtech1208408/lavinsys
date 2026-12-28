@@ -174,56 +174,57 @@ export function CareersPage({ navigate, onApplyJob }) {
                 const Icon = job.Icon;
                 return (
                   <Reveal key={job.title} delay={idx * 55}>
-                    <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-2 sm:p-3.5 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4">
-                      {/* Left Thumbnail + Compact Corner Icon Badge */}
-                      <div className="relative w-[88px] sm:w-44 lg:w-52 h-[66px] sm:h-[104px] rounded-lg sm:rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#041B3B]">
+                    <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex items-stretch justify-between">
+                      {/* Left Full-Height Thumbnail + Corner Icon Badge */}
+                      <div className="relative w-[94px] sm:w-48 lg:w-56 shrink-0 bg-[#041B3B]">
                         <img
                           src={job.image}
                           alt={job.title}
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 w-5 h-5 sm:w-7 sm:h-7 rounded-md bg-gradient-to-br from-[#1677FF] to-[#0052CC] text-white border border-white/80 shadow-sm flex items-center justify-center">
+                        <div className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 w-5 h-5 sm:w-7 sm:h-7 rounded-md bg-gradient-to-br from-[#1677FF] to-[#0052CC] text-white border border-white/80 shadow-sm flex items-center justify-center">
                           <Icon className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
                         </div>
                       </div>
 
-                      {/* Middle Details */}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1 sm:gap-2 flex-nowrap">
-                          <h3 className="text-[10px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight truncate">
-                            {job.title}
-                          </h3>
-                          <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[7.5px] sm:text-[10px] font-bold shrink-0">
-                            New
-                          </span>
+                      {/* Middle Details + Right Apply CTA */}
+                      <div className="flex-1 min-w-0 p-2 sm:p-3.5 flex items-center justify-between gap-1.5 sm:gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
+                            <h3 className="text-[9.5px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight">
+                              {job.title}
+                            </h3>
+                            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[7px] sm:text-[10px] font-bold shrink-0">
+                              New
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-[7.5px] sm:text-xs text-slate-600 leading-snug">
+                            {job.desc}
+                          </p>
+                          <div className="mt-1 sm:mt-2 flex flex-nowrap items-center gap-x-1.5 sm:gap-x-4 text-[6.3px] sm:text-xs text-[#062246]/85 font-medium whitespace-nowrap">
+                            <span className="inline-flex items-center gap-0.5 sm:gap-1">
+                              <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              {job.location}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 sm:gap-1">
+                              <Briefcase className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              {job.type}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 sm:gap-1">
+                              <User className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              {job.exp}
+                            </span>
+                          </div>
                         </div>
-                        <p className="mt-0.5 text-[8px] sm:text-xs text-slate-600 leading-snug">
-                          {job.desc}
-                        </p>
-                        <div className="mt-1 sm:mt-2 flex flex-wrap sm:flex-nowrap items-center gap-x-2 sm:gap-x-4 gap-y-0.5 text-[7px] sm:text-xs text-[#062246]/80 font-medium">
-                          <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                            <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9]" />
-                            {job.location}
-                          </span>
-                          <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                            <Briefcase className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9]" />
-                            {job.type}
-                          </span>
-                          <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                            <User className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9]" />
-                            {job.exp}
-                          </span>
-                        </div>
-                      </div>
 
-                      {/* Right Apply CTA */}
-                      <button
-                        type="button"
-                        onClick={() => onApplyJob(job)}
-                        className="inline-flex items-center gap-1 px-2 sm:px-4 py-1 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[8px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
-                      >
-                        Apply Now <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => onApplyJob(job)}
+                          className="inline-flex items-center gap-0.5 sm:gap-1 px-2 sm:px-4 py-1 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[7.5px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
+                        >
+                          Apply Now <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </Reveal>
                 );
