@@ -136,17 +136,19 @@ export function CareersPage({ navigate, onApplyJob }) {
                 background: 'linear-gradient(105deg, #021633 0%, #052A5E 65%, #0066CC 100%)',
               }}
             >
-              <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-white/10 text-[#00D2FF] flex items-center justify-center shrink-0">
-                  <Megaphone className="w-5 h-5 sm:w-7 sm:h-7" />
+              <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl bg-white/10 text-[#00D2FF] flex items-center justify-center shrink-0">
+                  <Megaphone className="w-4 h-4 sm:w-7 sm:h-7" />
                 </div>
-                <div className="font-extrabold text-xs sm:text-xl whitespace-nowrap">
-                  We Are <span className="text-[#00D2FF]">Hiring!</span>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-4 min-w-0">
+                  <div className="font-extrabold text-[11px] sm:text-xl whitespace-nowrap">
+                    We Are <span className="text-[#00D2FF]">Hiring!</span>
+                  </div>
+                  <div className="hidden sm:block h-7 w-px bg-white/25 shrink-0" />
+                  <p className="text-[8.5px] sm:text-sm text-blue-100/90 leading-snug">
+                    Join our growing team and be part of a purpose-driven journey.
+                  </p>
                 </div>
-                <div className="hidden sm:block h-7 w-px bg-white/25 shrink-0" />
-                <p className="text-[8.5px] sm:text-sm text-blue-100/90 leading-tight line-clamp-2 border-l border-white/20 sm:border-l-0 pl-2 sm:pl-0">
-                  Join our growing team and be part of a purpose-driven journey.
-                </p>
               </div>
               <button
                 type="button"
@@ -195,7 +197,7 @@ export function CareersPage({ navigate, onApplyJob }) {
                             New
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[8.5px] sm:text-xs text-slate-600 leading-snug line-clamp-2">
+                        <p className="mt-0.5 text-[8.5px] sm:text-xs text-slate-600 leading-snug">
                           {job.desc}
                         </p>
                         <div className="mt-1 sm:mt-2 flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-0.5 text-[7.5px] sm:text-xs text-[#062246]/80 font-medium">
