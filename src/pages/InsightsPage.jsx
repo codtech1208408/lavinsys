@@ -129,8 +129,8 @@ export function InsightsPage() {
 
       <div className="relative z-20 -mt-4 sm:-mt-6 bg-white rounded-t-[22px] sm:rounded-t-[32px]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-6 sm:py-7 space-y-4 sm:space-y-6">
-          {/* 6 Category Tabs */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-3">
+          {/* 6 Category Tabs (Single Line) */}
+          <div className="grid grid-cols-6 gap-1 sm:gap-3">
             {INSIGHT_CATEGORIES.map(({ id, label, Icon }) => {
               const isActive = activeCategory === id;
               return (
@@ -138,18 +138,18 @@ export function InsightsPage() {
                   key={id}
                   type="button"
                   onClick={() => setActiveCategory(id)}
-                  className={`rounded-xl sm:rounded-2xl py-2 px-1.5 sm:py-3 sm:px-2 flex flex-col items-center justify-center text-center border transition-all cursor-pointer ${
+                  className={`rounded-lg sm:rounded-2xl py-1.5 px-0.5 sm:py-3 sm:px-2 flex flex-col items-center justify-center text-center border transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#06244D] border-[#06244D] text-white shadow-md'
                       : 'bg-lavinsys-card border-[#D8EBFF] text-[#062246] hover:border-[#00A8E8]'
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 sm:w-5 sm:h-5 mb-1 ${
+                    className={`w-3.5 h-3.5 sm:w-5 sm:h-5 mb-0.5 sm:mb-1 ${
                       isActive ? 'text-[#00D2FF]' : 'text-[#0D62C9]'
                     }`}
                   />
-                  <span className="text-[8px] sm:text-[11px] font-bold leading-tight">
+                  <span className="text-[6.5px] sm:text-[11px] font-bold leading-tight">
                     {label}
                   </span>
                 </button>
