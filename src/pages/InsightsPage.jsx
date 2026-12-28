@@ -215,16 +215,16 @@ export function InsightsPage() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover object-top scale-[1.04] group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span
-                        className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[7.5px] sm:text-[10px] font-bold shadow-xs ${item.badgeClass}`}
-                      >
-                        {item.category}
-                      </span>
                     </div>
 
                     <div className="p-2 sm:p-4 flex-1 flex flex-col">
+                      <span
+                        className={`self-start mb-1 sm:mb-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[7.5px] sm:text-[10px] font-bold shadow-xs ${item.badgeClass}`}
+                      >
+                        {item.category}
+                      </span>
                       <h3 className="text-[10px] sm:text-base font-extrabold text-[#062246] leading-snug group-hover:text-[#0066CC] transition-colors">
                         {item.title}
                       </h3>
