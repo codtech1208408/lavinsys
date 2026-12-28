@@ -10,7 +10,7 @@ const INDUSTRIES_CARDS = [
     title: 'IT Consulting & Technology',
     desc: 'End-to-end IT solutions, consulting and digital transformation services.',
     iconName: 'Code2',
-    image: '/images/it-consulting-card.jpg',
+    image: '/images/ind-it.jpg',
     route: { page: 'service-detail', serviceId: 'it-consulting' },
   },
   {
@@ -18,7 +18,7 @@ const INDUSTRIES_CARDS = [
     title: 'Staffing & Recruitment',
     desc: 'Talent acquisition, contract staffing and workforce management solutions.',
     iconName: 'Users',
-    image: '/images/staffing.jpg',
+    image: '/images/hc-admin.jpg',
     route: { page: 'service-detail', serviceId: 'staffing' },
   },
   {
@@ -58,7 +58,7 @@ const INDUSTRIES_CARDS = [
     title: 'Digital Learning',
     desc: 'Online courses, e-learning platforms and digital training solutions.',
     iconName: 'MonitorPlay',
-    image: '/images/dl-online.jpg',
+    image: '/images/ind-digital.jpg',
     route: { page: 'courses' },
   },
   {
@@ -66,7 +66,7 @@ const INDUSTRIES_CARDS = [
     title: 'Internships',
     desc: 'Real-time industry exposure, projects and career readiness programs for students.',
     iconName: 'Briefcase',
-    image: '/images/intern-hero.jpg',
+    image: '/images/ind-internships.jpg',
     route: { page: 'service-detail', serviceId: 'internships' },
   },
 ];
@@ -113,15 +113,15 @@ export function IndustriesPage({ navigate }) {
                   className="group relative h-full overflow-hidden bg-white border border-[#DCE8F8] rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-stretch justify-between min-h-[146px] sm:min-h-[172px] cursor-pointer"
                 >
                   {/* Right Photo with Smooth White Fade */}
-                  <div className="absolute inset-y-0 right-0 w-[45%] sm:w-[46%] pointer-events-none">
+                  <div className="absolute inset-y-0 right-0 w-[47%] sm:w-[48%] pointer-events-none">
                     <img
                       src={item.image}
                       alt={item.title}
                       style={{
-                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 18%, black 38%)',
-                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 18%, black 38%)',
+                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, black 46%)',
+                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, black 46%)',
                       }}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
