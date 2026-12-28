@@ -131,31 +131,44 @@ export function CareersPage({ navigate, onApplyJob }) {
           {/* We Are Hiring! Banner */}
           <Reveal>
             <section
-              className="relative overflow-hidden rounded-2xl px-3.5 py-3 sm:px-6 sm:py-4 text-white shadow-lg flex items-center justify-between gap-2.5 sm:gap-5"
+              className="relative overflow-hidden rounded-2xl px-2.5 py-2.5 sm:px-6 sm:py-4 text-white shadow-lg flex items-center justify-between gap-2 sm:gap-5"
               style={{
                 background: 'linear-gradient(105deg, #021633 0%, #052A5E 65%, #0066CC 100%)',
               }}
             >
-              <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
-                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl bg-white/10 text-[#00D2FF] flex items-center justify-center shrink-0">
-                  <Megaphone className="w-4 h-4 sm:w-7 sm:h-7" />
+              <div className="flex items-center gap-1.5 sm:gap-4 min-w-0 flex-1">
+                {/* Custom Megaphone SVG matching image copy 20.png */}
+                <svg
+                  viewBox="0 0 64 52"
+                  fill="none"
+                  className="w-8 h-7 sm:w-12 sm:h-10 shrink-0 drop-shadow-[0_4px_10px_rgba(0,210,255,0.3)]"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21L38 9V37L12 27V21Z" fill="#E8F6FF" />
+                  <path d="M38 9L45 6V40L38 37V9Z" fill="#00B8FF" />
+                  <path d="M6 21C6 18.8 7.8 17 10 17H13V29H10C7.8 29 6 27.2 6 25V21Z" fill="#0095E8" />
+                  <path d="M15 28L19 41H13L9 28H15Z" fill="#0077CC" />
+                  <path d="M51 15L58 11" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M52 23H60" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M51 31L58 35" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+
+                <div className="font-extrabold text-[11px] sm:text-xl whitespace-nowrap shrink-0">
+                  We Are <span className="text-[#00D2FF]">Hiring!</span>
                 </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-4 min-w-0">
-                  <div className="font-extrabold text-[11px] sm:text-xl whitespace-nowrap">
-                    We Are <span className="text-[#00D2FF]">Hiring!</span>
-                  </div>
-                  <div className="hidden sm:block h-7 w-px bg-white/25 shrink-0" />
-                  <p className="text-[8.5px] sm:text-sm text-blue-100/90 leading-snug">
-                    Join our growing team and be part of a purpose-driven journey.
-                  </p>
-                </div>
+
+                <div className="h-6 sm:h-7 w-px bg-white/30 shrink-0" />
+
+                <p className="text-[7.5px] sm:text-sm text-blue-100/95 leading-tight">
+                  Join our growing team and be part of a purpose-driven journey.
+                </p>
               </div>
               <button
                 type="button"
                 onClick={scrollToOpenings}
-                className="inline-flex items-center gap-1 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#062246] font-bold text-[9.5px] sm:text-xs whitespace-nowrap shadow-md hover:bg-[#00D2FF] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#062246] font-bold text-[8.5px] sm:text-xs whitespace-nowrap shadow-md hover:bg-[#00D2FF] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
               >
-                View Openings <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                View Openings <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
               </button>
             </section>
           </Reveal>
