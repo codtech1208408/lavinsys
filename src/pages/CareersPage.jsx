@@ -21,7 +21,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dev.jpg',
+    image: '/images/career-dev.jpg?v=2',
     Icon: Code2,
   },
   {
@@ -31,7 +31,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '1 – 3 Years',
-    image: '/images/career-hr.jpg',
+    image: '/images/career-hr.jpg?v=2',
     Icon: Users,
   },
   {
@@ -41,7 +41,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '2 – 4 Years',
-    image: '/images/career-tpo.jpg',
+    image: '/images/career-tpo.jpg?v=2',
     Icon: GraduationCap,
   },
   {
@@ -51,7 +51,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dm.jpg',
+    image: '/images/career-dm.jpg?v=2',
     Icon: Megaphone,
   },
   {
@@ -61,7 +61,7 @@ const HIRING_ROLES = [
     location: 'Pan India',
     type: 'Full-time',
     exp: '1 – 4 Years',
-    image: '/images/career-bd.jpg',
+    image: '/images/career-bd.jpg?v=2',
     Icon: TrendingUp,
   },
 ];
