@@ -73,16 +73,48 @@ const NEWS_ARTICLES = [
     readTime: '4 min read',
     image: '/images/news-internship.jpg',
   },
+  {
+    id: 'csr-ddugky-milestone',
+    category: 'Achievement',
+    badgeClass: 'bg-violet-600 text-white',
+    title: 'LAVINSYS Reaches 5,000+ Rural Youth Under DDUGKY Skilling',
+    summary:
+      'Milestone achieved in empowering rural youth with vocational training and sustainable livelihood placements.',
+    fullText:
+      'Under our CSR and DDUGKY initiatives, LAVINSYS has successfully trained and placed over 5,000 rural youth across multiple districts with industry-certified skill programs.',
+    date: 'Dec 08, 2026',
+    readTime: '4 min read',
+    image: '/images/csr-ddugky.jpg',
+  },
+  {
+    id: 'healthcare-drive',
+    category: 'Event',
+    badgeClass: 'bg-[#0099E6] text-white',
+    title: 'Mega Healthcare Workforce Recruitment Drive Conducted',
+    summary:
+      'Over 200 nurses, lab technicians and healthcare administrators connected with leading hospitals.',
+    fullText:
+      'LAVINSYS organized a multi-specialty healthcare recruitment drive connecting qualified medical, nursing, and allied healthcare professionals with top hospital networks.',
+    date: 'Dec 04, 2026',
+    readTime: '3 min read',
+    image: '/images/healthcare.jpg',
+  },
 ];
 
 export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [showAllNews, setShowAllNews] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState(null);
 
-  const visibleArticles =
+  const filteredArticles =
     activeCategory === 'All'
       ? NEWS_ARTICLES
       : NEWS_ARTICLES.filter((a) => a.category === activeCategory);
+
+  const visibleArticles =
+    activeCategory === 'All' && !showAllNews
+      ? filteredArticles.slice(0, 4)
+      : filteredArticles;
 
   return (
     <div className="animate-fade-up">
@@ -180,7 +212,7 @@ export function NewsPage() {
                       <h3 className="text-[11px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight group-hover:text-[#0066CC] transition-colors">
                         {article.title}
                       </h3>
-                      <p className="mt-0.5 text-[8.5px] sm:text-xs text-slate-600 leading-snug line-clamp-2">
+                      <p className="mt-0.5 text-[8.5px] sm:text-xs text-slate-600 leading-snug">
                         {article.summary}
                       </p>
                       <div className="mt-1.5 sm:mt-2 flex items-center gap-3 sm:gap-4 text-[7.5px] sm:text-xs text-slate-500 font-medium">
@@ -207,10 +239,14 @@ export function NewsPage() {
             <div className="mt-4 sm:mt-6 flex justify-center">
               <button
                 type="button"
-                onClick={() => setActiveCategory('All')}
+                onClick={() => {
+                  setActiveCategory('All');
+                  setShowAllNews((prev) => (activeCategory === 'All' ? !prev : true));
+                }}
                 className="inline-flex items-center gap-1.5 px-5 sm:px-7 py-2 sm:py-2.5 rounded-full border border-[#062246]/35 bg-white text-[#062246] font-bold text-xs sm:text-sm hover:border-[#00A8E8] hover:text-[#0066CC] shadow-xs transition-all cursor-pointer"
               >
-                View All News <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                {activeCategory === 'All' && showAllNews ? 'Show Less News' : 'View All News'}{' '}
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
           </section>
