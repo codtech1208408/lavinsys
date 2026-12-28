@@ -188,8 +188,8 @@ export function CareersPage({ navigate, onApplyJob }) {
                 return (
                   <Reveal key={job.title} delay={idx * 55}>
                     <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4">
-                      {/* Left Rounded Thumbnail matching reference exactly */}
-                      <div className="relative w-[92px] sm:w-48 lg:w-56 aspect-[268/108] rounded-lg sm:rounded-xl shrink-0 bg-[#041B3B] overflow-hidden shadow-xs">
+                      {/* Left Rounded Thumbnail */}
+                      <div className="relative w-[112px] sm:w-52 lg:w-60 aspect-[268/108] rounded-lg sm:rounded-xl shrink-0 overflow-hidden">
                         <img
                           src={job.image}
                           alt={job.title}
