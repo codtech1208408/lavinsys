@@ -104,46 +104,42 @@ export function IndustriesPage({ navigate }) {
       </section>
 
       <div className="relative z-20 -mt-4 sm:-mt-6 bg-[#F4F8FF] rounded-t-[22px] sm:rounded-t-[32px]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-8 sm:py-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-4 pb-8 sm:py-8">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
             {INDUSTRIES_CARDS.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 45} className="h-full">
                 <div
                   onClick={() => navigate(item.route.page, item.route.serviceId)}
-                  className="group relative h-full overflow-hidden bg-white border border-[#DCE8F8] rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-stretch justify-between min-h-[146px] sm:min-h-[172px] cursor-pointer"
+                  className="group relative h-full overflow-hidden bg-white border border-[#DCE8F8] rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row sm:items-stretch sm:justify-between sm:min-h-[172px] cursor-pointer"
                 >
-                  {/* Right Photo with Smooth White Fade */}
-                  <div className="absolute inset-y-0 right-0 w-[47%] sm:w-[48%] pointer-events-none">
+                  {/* Mobile Top Photo / Desktop Right Photo (Zero Overlap) */}
+                  <div className="relative h-24 w-full shrink-0 sm:h-auto sm:absolute sm:inset-y-0 sm:right-0 sm:w-[46%] pointer-events-none">
                     <img
                       src={item.image}
                       alt={item.title}
-                      style={{
-                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, black 46%)',
-                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, black 46%)',
-                      }}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top sm:object-center group-hover:scale-105 transition-transform duration-500 sm:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_20%,black_44%)] sm:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_20%,black_44%)]"
                     />
                   </div>
 
-                  {/* Left Content */}
-                  <div className="relative z-10 p-3.5 sm:p-5 flex flex-col justify-between max-w-[59%] sm:max-w-[57%]">
+                  {/* Content */}
+                  <div className="relative z-10 p-2.5 sm:p-5 flex-1 flex flex-col justify-between sm:max-w-[57%]">
                     <div>
-                      <div className="flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-2.5">
-                        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#EAF2FF] text-[#0D5CB6] flex items-center justify-center shrink-0">
-                          <DynamicIcon name={item.iconName} className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                      <div className="flex items-center gap-1.5 sm:gap-3 mb-1.5 sm:mb-2.5">
+                        <div className="w-7 h-7 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#EAF2FF] text-[#0D5CB6] flex items-center justify-center shrink-0">
+                          <DynamicIcon name={item.iconName} className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                         </div>
-                        <h2 className="text-[13px] sm:text-[17px] font-extrabold text-[#062246] leading-tight group-hover:text-[#0066CC] transition-colors">
+                        <h2 className="text-[11px] sm:text-[17px] font-extrabold text-[#062246] leading-tight group-hover:text-[#0066CC] transition-colors">
                           {item.title}
                         </h2>
                       </div>
-                      <p className="text-[11px] sm:text-[13px] text-[#334E68] font-medium leading-snug sm:leading-relaxed">
+                      <p className="text-[9.5px] sm:text-[13px] text-[#334E68] font-medium leading-snug sm:leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
 
-                    <div className="mt-3 sm:mt-3.5">
-                      <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAF2FF] text-[#062246] group-hover:bg-[#0D62C9] group-hover:text-white inline-flex items-center justify-center transition-colors">
-                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <div className="mt-2 sm:mt-3.5">
+                      <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#EAF2FF] text-[#062246] group-hover:bg-[#0D62C9] group-hover:text-white inline-flex items-center justify-center transition-colors">
+                        <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                       </span>
                     </div>
                   </div>
