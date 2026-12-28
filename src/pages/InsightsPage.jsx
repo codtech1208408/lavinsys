@@ -211,11 +211,11 @@ export function InsightsPage() {
                     onClick={() => setSelectedInsight(item)}
                     className="h-full group bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col cursor-pointer"
                   >
-                    <div className="relative aspect-[466/144] overflow-hidden bg-[#041B3B] shrink-0">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#041B3B] shrink-0">
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover object-top scale-[1.04] group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
 
