@@ -521,8 +521,8 @@ export function JobsPage({
             </div>
           </section>
 
-          {/* Bottom 4 Placement Benefits */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 pt-2">
+          {/* Bottom 4 Placement Benefits (Single Line) */}
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-4 pt-2">
             {[
               { label: 'Placement Assistance', Icon: Award },
               { label: 'Industry Exposure', Icon: Layers },
@@ -531,12 +531,12 @@ export function JobsPage({
             ].map(({ label, Icon }) => (
               <div
                 key={label}
-                className="bg-[#F3F9FF] border border-[#D8EBFF] rounded-xl p-3 flex items-center gap-2.5 shadow-xs"
+                className="bg-[#F3F9FF] border border-[#D8EBFF] rounded-xl p-1.5 sm:p-3 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1 sm:gap-2.5 shadow-xs"
               >
-                <div className="w-8 h-8 rounded-lg bg-white text-[#0D62C9] flex items-center justify-center shrink-0 shadow-xs">
-                  <Icon className="w-4 h-4" />
+                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-white text-[#0D62C9] flex items-center justify-center shrink-0 shadow-xs">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
-                <span className="text-[10.5px] sm:text-xs font-extrabold text-[#062246] leading-tight">
+                <span className="text-[7.5px] sm:text-xs font-extrabold text-[#062246] leading-tight">
                   {label}
                 </span>
               </div>
