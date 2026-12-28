@@ -112,7 +112,7 @@ export function TeamPage() {
                       />
                     </svg>
 
-                    <div className="w-14 sm:w-32 aspect-[4/5] rounded-lg sm:rounded-xl overflow-hidden bg-slate-200 border border-white shadow-sm shrink-0 relative z-10">
+                    <div className="w-[72px] sm:w-40 lg:w-44 aspect-[4/5] rounded-lg sm:rounded-xl overflow-hidden bg-slate-200 shadow-sm shrink-0 relative z-10">
                       <img
                         src={leader.image}
                         alt={leader.name}
