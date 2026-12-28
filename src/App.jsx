@@ -10,6 +10,7 @@ import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AboutPage } from './pages/AboutPage';
 import { TeamPage } from './pages/TeamPage';
 import { CareersPage } from './pages/CareersPage';
+import { NewsPage } from './pages/NewsPage';
 import { SupportPage } from './pages/SupportPage';
 import { CoursesPage } from './pages/CoursesPage';
 import { JobsPage } from './pages/JobsPage';
@@ -49,6 +50,7 @@ export default function App() {
       about: 'About Us — LAVINSYS INDIA PRIVATE LIMITED',
       team: 'Our Team — LAVINSYS INDIA PRIVATE LIMITED',
       careers: 'Careers at LAVINSYS — LAVINSYS INDIA PRIVATE LIMITED',
+      news: 'Our News — LAVINSYS INDIA PRIVATE LIMITED',
       support: 'Support — LAVINSYS INDIA PRIVATE LIMITED',
       courses: 'Online Courses — LAVINSYS INDIA PRIVATE LIMITED',
       jobs: 'Jobs & Placements — LAVINSYS INDIA PRIVATE LIMITED',
@@ -80,6 +82,7 @@ export default function App() {
         {currentPage === 'about' && <AboutPage />}
         {currentPage === 'team' && <TeamPage />}
         {currentPage === 'careers' && <CareersPage navigate={navigate} onOpenModal={openModal} />}
+        {currentPage === 'news' && <NewsPage />}
         {currentPage === 'support' && <SupportPage onOpenModal={openModal} />}
         {currentPage === 'courses' && <CoursesPage onOpenModal={openModal} />}
         {currentPage === 'jobs' && <JobsPage onOpenModal={openModal} />}
