@@ -8,13 +8,13 @@ const LEADERSHIP = [
     name: 'Harish Neelam',
     role: 'Founder & CEO',
     bio: 'Driving the vision and growth of LAVINSYS with a focus on talent, technology and impact.',
-    image: '/images/team-harish.jpg',
+    image: '/images/team-harish.jpg?v=2',
   },
   {
     name: 'Vishnu Dammala',
     role: 'Co-Founder & CEO',
     bio: 'Leading operations, innovation and strategic partnerships to create scalable opportunities.',
-    image: '/images/team-vishnu.jpg',
+    image: '/images/team-vishnu.jpg?v=2',
   },
 ];
 
@@ -56,22 +56,22 @@ export function TeamPage() {
     <div className="animate-fade-up">
       {/* Compact Seamless Blended Hero Banner matching image copy 19.png */}
       <section className="relative bg-[#03152E] text-white overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-[60%] sm:w-[56%] lg:w-[50%] pointer-events-none">
+        <div className="absolute inset-y-0 right-0 w-[68%] sm:w-[60%] lg:w-[54%] pointer-events-none">
           <img
-            src="/images/team-hero.jpg"
+            src="/images/team-hero.jpg?v=2"
             alt="LAVINSYS Team"
             style={{
-              maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.42) 34%, rgba(0,0,0,0.8) 56%, black 78%)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.42) 34%, rgba(0,0,0,0.8) 56%, black 78%)',
+              maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 12%, rgba(0,0,0,0.65) 30%, black 52%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 12%, rgba(0,0,0,0.65) 30%, black 52%)',
             }}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#03152E] via-[#03152E]/45 via-30% to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03152E]/55 via-transparent to-[#03152E]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#03152E] via-[#03152E]/35 via-22% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#03152E]/45 via-transparent to-[#03152E]/20" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3.5 pb-1 sm:pt-7 sm:pb-5 lg:py-16">
-          <div className="max-w-[60%] sm:max-w-lg lg:max-w-xl">
+        <div className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3.5 pb-2 sm:pt-7 sm:pb-6 lg:py-16">
+          <div className="max-w-[52%] sm:max-w-md lg:max-w-xl">
             <h1 className="text-[20px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight animate-hero-enter">
               Our <span className="text-[#00D2FF]">Team</span>
             </h1>
@@ -95,15 +95,15 @@ export function TeamPage() {
               <div className="w-10 sm:w-14 h-0.5 sm:h-1 bg-[#00C6FF] rounded-full mx-auto mt-1.5" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+            <div className="grid grid-cols-2 gap-2 sm:gap-5">
               {LEADERSHIP.map((leader, idx) => (
-                <Reveal key={leader.name} delay={idx * 80}>
-                  <div className="relative overflow-hidden bg-lavinsys-card border border-[#D8EBFF] rounded-2xl p-3 sm:p-5 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 sm:gap-5">
+                <Reveal key={leader.name} delay={idx * 80} className="h-full">
+                  <div className="h-full relative overflow-hidden bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-2 sm:p-5 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 sm:gap-5">
                     {/* Subtle right-bottom cyan wave */}
                     <svg
                       viewBox="0 0 180 90"
                       fill="none"
-                      className="absolute right-0 bottom-0 w-28 sm:w-36 h-auto pointer-events-none select-none"
+                      className="absolute right-0 bottom-0 w-16 sm:w-36 h-auto pointer-events-none select-none"
                     >
                       <path
                         d="M30 90C90 70 130 25 180 0V90H30Z"
@@ -112,7 +112,7 @@ export function TeamPage() {
                       />
                     </svg>
 
-                    <div className="w-24 sm:w-32 aspect-[4/5] rounded-xl overflow-hidden bg-slate-200 border border-white shadow-sm shrink-0 relative z-10">
+                    <div className="w-14 sm:w-32 aspect-[4/5] rounded-lg sm:rounded-xl overflow-hidden bg-slate-200 border border-white shadow-sm shrink-0 relative z-10">
                       <img
                         src={leader.image}
                         alt={leader.name}
@@ -121,30 +121,30 @@ export function TeamPage() {
                     </div>
 
                     <div className="relative z-10 flex-1 min-w-0">
-                      <h3 className="text-sm sm:text-xl font-extrabold text-[#062246] leading-tight">
+                      <h3 className="text-[10px] sm:text-xl font-extrabold text-[#062246] leading-tight">
                         {leader.name}
                       </h3>
-                      <p className="text-[11px] sm:text-sm font-semibold text-[#0088CC] mt-0.5">
+                      <p className="text-[8.5px] sm:text-sm font-semibold text-[#0088CC] mt-0.5 leading-tight">
                         {leader.role}
                       </p>
-                      <p className="mt-1.5 text-[10px] sm:text-xs text-slate-600 leading-snug sm:leading-relaxed">
+                      <p className="mt-1 text-[7.5px] sm:text-xs text-slate-600 leading-[1.25] sm:leading-relaxed">
                         {leader.bio}
                       </p>
-                      <div className="mt-2.5 flex items-center gap-2">
+                      <div className="mt-1.5 sm:mt-2.5 flex items-center gap-1.5 sm:gap-2">
                         <a
                           href="#linkedin"
                           onClick={(e) => e.preventDefault()}
                           aria-label={`${leader.name} LinkedIn`}
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#E1EFFD] text-[#0D62C9] hover:bg-[#0D62C9] hover:text-white flex items-center justify-center transition-colors"
+                          className="w-5 h-5 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-[#E1EFFD] text-[#0D62C9] hover:bg-[#0D62C9] hover:text-white flex items-center justify-center transition-colors"
                         >
-                          <LinkedInIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                          <LinkedInIcon className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
                         </a>
                         <a
                           href="mailto:info@lavinsys.com"
                           aria-label={`Email ${leader.name}`}
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#E1EFFD] text-[#0D62C9] hover:bg-[#0D62C9] hover:text-white flex items-center justify-center transition-colors"
+                          className="w-5 h-5 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-[#E1EFFD] text-[#0D62C9] hover:bg-[#0D62C9] hover:text-white flex items-center justify-center transition-colors"
                         >
-                          <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                          <Mail className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
                         </a>
                       </div>
                     </div>
