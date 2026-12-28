@@ -189,7 +189,7 @@ export function CareersPage({ navigate, onApplyJob }) {
                   <Reveal key={job.title} delay={idx * 55}>
                     <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4">
                       {/* Left Rounded Thumbnail */}
-                      <div className="relative w-[124px] sm:w-56 lg:w-64 aspect-[260/98] rounded-lg sm:rounded-xl shrink-0 overflow-hidden">
+                      <div className="relative w-[27%] min-w-[92px] sm:w-52 lg:w-64 aspect-[260/98] rounded-lg sm:rounded-xl shrink-0 overflow-hidden">
                         <img
                           src={job.image}
                           alt={job.title}
@@ -203,28 +203,28 @@ export function CareersPage({ navigate, onApplyJob }) {
                       {/* Middle Details + Right Apply CTA */}
                       <div className="flex-1 min-w-0 flex items-center justify-between gap-1.5 sm:gap-4">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
-                            <h3 className="text-[10px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight">
+                          <div className="flex items-center gap-1 sm:gap-2 flex-nowrap">
+                            <h3 className="text-[9px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight">
                               {job.title}
                             </h3>
-                            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[7px] sm:text-[10px] font-bold shrink-0">
+                            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[6.5px] sm:text-[10px] font-bold shrink-0">
                               New
                             </span>
                           </div>
-                          <p className="mt-0.5 text-[8px] sm:text-xs text-[#1E3A5F] font-medium leading-snug">
+                          <p className="mt-0.5 text-[7.2px] sm:text-xs text-[#1E3A5F] font-medium leading-[1.3]">
                             {job.desc}
                           </p>
-                          <div className="mt-1 sm:mt-2 flex flex-wrap items-center gap-x-2 sm:gap-x-4 gap-y-0.5 text-[7px] sm:text-xs text-[#062246] font-semibold">
+                          <div className="mt-1 sm:mt-2 flex flex-nowrap items-center gap-x-1.5 sm:gap-x-4 text-[6.2px] sm:text-xs text-[#062246] font-semibold">
                             <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                              <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              <MapPin className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
                               {job.location}
                             </span>
                             <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                              <Briefcase className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              <Briefcase className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
                               {job.type}
                             </span>
                             <span className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                              <User className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
+                              <User className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-[#0D62C9] shrink-0" />
                               {job.exp}
                             </span>
                           </div>
@@ -233,9 +233,9 @@ export function CareersPage({ navigate, onApplyJob }) {
                         <button
                           type="button"
                           onClick={() => onApplyJob(job)}
-                          className="inline-flex items-center gap-0.5 sm:gap-1 px-2 sm:px-4 py-1 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[7.5px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-0.5 sm:gap-1 px-2 sm:px-4 py-1 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[7px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer shadow-xs"
                         >
-                          Apply Now <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                          Apply Now <ArrowRight className="w-2 h-2 sm:w-3.5 sm:h-3.5" />
                         </button>
                       </div>
                     </div>
