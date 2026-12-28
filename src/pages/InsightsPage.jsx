@@ -48,7 +48,7 @@ const INSIGHTS_LIST = [
       'Employers in 2026 value a combination of core engineering fundamentals, AI fluency, communication, and real-world project execution. Structured internships and hands-on certifications bridge the gap between academics and industry readiness.',
     date: 'Dec 20, 2026',
     readTime: '6 min read',
-    image: '/images/insights-skills.jpg',
+    image: '/images/insights-skills.jpg?v=2',
   },
   {
     id: 'ai-workplace',
@@ -59,7 +59,7 @@ const INSIGHTS_LIST = [
       'AI copilots and automated analytics are augmenting human teams across software engineering, healthcare operations, and HR screening—freeing professionals to focus on high-value problem solving and creative strategy.',
     date: 'Dec 18, 2026',
     readTime: '5 min read',
-    image: '/images/insights-ai.jpg',
+    image: '/images/insights-ai.jpg?v=2',
   },
   {
     id: 'continuous-learning',
@@ -70,7 +70,7 @@ const INSIGHTS_LIST = [
       'Rapid shifts in tools and domain standards mean lifelong learning is essential for sustainable career progression. Bite-sized hybrid modules and mentor-led labs help teams stay current without pausing productivity.',
     date: 'Dec 15, 2026',
     readTime: '4 min read',
-    image: '/images/insights-learning.jpg',
+    image: '/images/insights-learning.jpg?v=2',
   },
   {
     id: 'workforce-trends',
@@ -81,7 +81,7 @@ const INSIGHTS_LIST = [
       'From flexible project-based staffing to outcome-driven CSR skilling partnerships, forward-looking organizations are building resilient, inclusive talent ecosystems tailored for rapid growth.',
     date: 'Dec 12, 2026',
     readTime: '5 min read',
-    image: '/images/insights-workforce.jpg',
+    image: '/images/insights-workforce.jpg?v=2',
   },
 ];
 
