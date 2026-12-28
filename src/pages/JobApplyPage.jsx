@@ -44,7 +44,7 @@ export const PORTAL_JOBS = [
     experience: '2 – 5 Years',
     salary: '₹6.0 – 12.0 LPA',
     type: 'Full Time',
-    image: '/images/career-dev.jpg?v=4',
+    image: '/images/career-dev.jpg?v=5',
     bullets: [
       'Develop and maintain scalable web applications',
       'Collaborate with cross-functional engineering teams',

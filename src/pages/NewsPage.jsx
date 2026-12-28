@@ -71,7 +71,7 @@ const NEWS_ARTICLES = [
       'With expanding hubs across multiple Indian cities and remote hybrid tracks, LAVINSYS now offers structured real-time project internships complete with offer letters, mentorship, and verified completion certificates.',
     date: 'Dec 12, 2026',
     readTime: '4 min read',
-    image: '/images/news-internship.jpg?v=2',
+    image: '/images/news-internship.jpg?v=3',
   },
   {
     id: 'csr-ddugky-milestone',
