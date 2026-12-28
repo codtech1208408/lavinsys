@@ -142,7 +142,7 @@ export function HomePage({ navigate, onOpenModal }) {
               <svg
                 viewBox="0 0 1200 70"
                 fill="none"
-                className="w-full h-6 sm:h-10 block -mb-px pointer-events-none select-none"
+                className="relative z-10 w-full h-6 sm:h-10 block -mb-px pointer-events-none select-none"
                 preserveAspectRatio="none"
               >
                 <path
