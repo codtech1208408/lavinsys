@@ -199,7 +199,46 @@ export function ServiceDetailPage({ serviceId, navigate, onOpenModal }) {
                 <div className="w-10 sm:w-14 h-0.5 sm:h-1 bg-[#00C6FF] rounded-full mt-1" />
               </div>
 
-              {service.offerings[0]?.image ? (
+              {service.id === 'it-consulting' ? (
+                /* Horizontal rows matching image copy 24.png */
+                <div className="space-y-2 sm:space-y-3">
+                  {service.offerings.map((item) => (
+                    <div
+                      key={item.title}
+                      className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4"
+                    >
+                      <div className="w-20 sm:w-40 lg:w-48 aspect-[214/82] rounded-lg sm:rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#041B3B]">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+
+                      <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#E1EFFD] text-[#0D62C9] flex items-center justify-center shrink-0">
+                        <DynamicIcon name={item.iconName} className="w-4 h-4 sm:w-5 sm:h-5" />
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-[10px] sm:text-base font-extrabold text-[#062246] leading-tight">
+                          {item.title}
+                        </h3>
+                        <p className="mt-0.5 text-[7.5px] sm:text-xs text-slate-600 leading-snug line-clamp-2">
+                          {item.desc}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onOpenModal('contact', `Contact: ${item.title}`, item.title)}
+                        className="inline-flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[8.5px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
+                      >
+                        Contact Us <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : service.offerings[0]?.image ? (
                 service.id === 'skill-development' ? (
                   /* 4-column top-image cards for Skill Development (image copy 9.png) */
                   <div className="grid grid-cols-4 gap-1.5 sm:gap-4">
@@ -455,6 +494,15 @@ export function ServiceDetailPage({ serviceId, navigate, onOpenModal }) {
                           </span>
                         </div>
                       ))}
+                    </div>
+                    <div className="mt-2.5 sm:mt-4">
+                      <button
+                        type="button"
+                        onClick={() => onOpenModal('contact', 'Contact LAVINSYS Today', service.title)}
+                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#062246] font-bold text-[9.5px] sm:text-xs whitespace-nowrap shadow-md hover:bg-[#00D2FF] hover:text-[#03152E] transition-colors cursor-pointer"
+                      >
+                        Contact Us Today <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      </button>
                     </div>
                   </div>
                 </div>
