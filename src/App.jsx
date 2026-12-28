@@ -11,14 +11,29 @@ import { AboutPage } from './pages/AboutPage';
 import { TeamPage } from './pages/TeamPage';
 import { CareersPage } from './pages/CareersPage';
 import { NewsPage } from './pages/NewsPage';
+import { InsightsPage } from './pages/InsightsPage';
 import { SupportPage } from './pages/SupportPage';
 import { CoursesPage } from './pages/CoursesPage';
 import { JobsPage } from './pages/JobsPage';
+import { JobApplyPage } from './pages/JobApplyPage';
+
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [currentPage, setCurrentPage] = useState('home');
   const [selectedServiceId, setSelectedServiceId] = useState('it-consulting');
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [candidates, setCandidates] = useState(() => readStorage('lavinsys_candidates', []));
+  const [currentUser, setCurrentUser] = useState(() => readStorage('lavinsys_current_user', null));
+  const [applications, setApplications] = useState(() => readStorage('lavinsys_applications', []));
   const [modal, setModal] = useState({
     open: false,
     mode: 'register',
@@ -42,6 +57,82 @@ export default function App() {
     setModal((prev) => ({ ...prev, open: false }));
   }, []);
 
+  const openJobApply = useCallback(
+    (job) => {
+      setSelectedJob(job || null);
+      navigate('job-apply');
+    },
+    [navigate]
+  );
+
+  const handleRegisterAndApply = useCallback(
+    ({ user, application }) => {
+      setCandidates((prev) => {
+        const exists = prev.some(
+          (c) => c.email.toLowerCase() === user.email.toLowerCase()
+        );
+        const next = exists
+          ? prev.map((c) =>
+              c.email.toLowerCase() === user.email.toLowerCase()
+                ? { ...c, ...user }
+                : c
+            )
+          : [...prev, user];
+        localStorage.setItem('lavinsys_candidates', JSON.stringify(next));
+        return next;
+      });
+      setCurrentUser(user);
+      localStorage.setItem('lavinsys_current_user', JSON.stringify(user));
+
+      const appRecord = { ...application, candidateEmail: user.email };
+      setApplications((prev) => {
+        const next = [appRecord, ...prev];
+        localStorage.setItem('lavinsys_applications', JSON.stringify(next));
+        return next;
+      });
+      navigate('jobs');
+    },
+    [navigate]
+  );
+
+  const handleCandidateLogin = useCallback(
+    (identifier, password) => {
+      const idLower = identifier.toLowerCase();
+      const found = candidates.find(
+        (c) =>
+          (c.email.toLowerCase() === idLower || c.mobile === identifier) &&
+          c.password === password
+      );
+      if (!found) {
+        return {
+          ok: false,
+          error: 'Invalid email/mobile or password. Please register first via Apply Now.',
+        };
+      }
+      setCurrentUser(found);
+      localStorage.setItem('lavinsys_current_user', JSON.stringify(found));
+      return { ok: true };
+    },
+    [candidates]
+  );
+
+  const handleCandidateLogout = useCallback(() => {
+    setCurrentUser(null);
+    localStorage.removeItem('lavinsys_current_user');
+  }, []);
+
+  const handleAdvanceStatus = useCallback((appId) => {
+    setApplications((prev) => {
+      const next = prev.map((a) =>
+        a.id === appId
+          ? { ...a, stageIndex: Math.min(3, (a.stageIndex ?? 0) + 1) }
+          : a
+      );
+      localStorage.setItem('lavinsys_applications', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   useEffect(() => {
     const titles = {
       home: 'LAVINSYS INDIA PRIVATE LIMITED — Where Talent Meets Opportunity',
@@ -51,9 +142,11 @@ export default function App() {
       team: 'Our Team — LAVINSYS INDIA PRIVATE LIMITED',
       careers: 'Careers at LAVINSYS — LAVINSYS INDIA PRIVATE LIMITED',
       news: 'Our News — LAVINSYS INDIA PRIVATE LIMITED',
+      insights: 'Insights — LAVINSYS INDIA PRIVATE LIMITED',
       support: 'Support — LAVINSYS INDIA PRIVATE LIMITED',
       courses: 'Online Courses — LAVINSYS INDIA PRIVATE LIMITED',
       jobs: 'Jobs & Placements — LAVINSYS INDIA PRIVATE LIMITED',
+      'job-apply': 'Apply for this Job — LAVINSYS INDIA PRIVATE LIMITED',
     };
     document.title = titles[currentPage] || titles.home;
   }, [currentPage]);
@@ -81,11 +174,32 @@ export default function App() {
         )}
         {currentPage === 'about' && <AboutPage />}
         {currentPage === 'team' && <TeamPage />}
-        {currentPage === 'careers' && <CareersPage navigate={navigate} onOpenModal={openModal} />}
+        {currentPage === 'careers' && (
+          <CareersPage navigate={navigate} onApplyJob={openJobApply} />
+        )}
         {currentPage === 'news' && <NewsPage />}
+        {currentPage === 'insights' && <InsightsPage />}
         {currentPage === 'support' && <SupportPage onOpenModal={openModal} />}
         {currentPage === 'courses' && <CoursesPage onOpenModal={openModal} />}
-        {currentPage === 'jobs' && <JobsPage onOpenModal={openModal} />}
+        {currentPage === 'jobs' && (
+          <JobsPage
+            onApplyJob={openJobApply}
+            currentUser={currentUser}
+            applications={applications}
+            onLogin={handleCandidateLogin}
+            onLogout={handleCandidateLogout}
+            onAdvanceStatus={handleAdvanceStatus}
+          />
+        )}
+        {currentPage === 'job-apply' && (
+          <JobApplyPage
+            selectedJob={selectedJob}
+            currentUser={currentUser}
+            onRegisterAndApply={handleRegisterAndApply}
+            onBack={() => navigate('jobs')}
+            onGoToPortal={() => navigate('jobs')}
+          />
+        )}
       </main>
 
       <Footer navigate={navigate} />

@@ -16,6 +16,7 @@ import { Reveal } from '../components/Reveal';
 const HIRING_ROLES = [
   {
     title: 'Software Developer',
+    domain: 'IT & Technology',
     desc: 'Build scalable and high-performance applications with our tech team.',
     location: 'Hyderabad / Remote',
     type: 'Full-time',
@@ -25,6 +26,7 @@ const HIRING_ROLES = [
   },
   {
     title: 'HR Executive',
+    domain: 'Staffing & HR',
     desc: 'Manage talent, drive engagement and support our growing team.',
     location: 'Hyderabad',
     type: 'Full-time',
@@ -34,6 +36,7 @@ const HIRING_ROLES = [
   },
   {
     title: 'Training & Placement Officer',
+    domain: 'Skill Development',
     desc: 'Conduct training programs and drive placement opportunities for our learners.',
     location: 'Hyderabad',
     type: 'Full-time',
@@ -43,6 +46,7 @@ const HIRING_ROLES = [
   },
   {
     title: 'Digital Marketing Specialist',
+    domain: 'Digital Marketing',
     desc: 'Plan, execute and optimize digital campaigns to enhance our brand presence.',
     location: 'Hyderabad / Remote',
     type: 'Full-time',
@@ -52,6 +56,7 @@ const HIRING_ROLES = [
   },
   {
     title: 'Business Development Executive',
+    domain: 'Business Development',
     desc: 'Identify new opportunities, build client relationships and drive business growth.',
     location: 'Pan India',
     type: 'Full-time',
@@ -61,7 +66,7 @@ const HIRING_ROLES = [
   },
 ];
 
-export function CareersPage({ navigate, onOpenModal }) {
+export function CareersPage({ navigate, onApplyJob }) {
   const scrollToOpenings = () => {
     const el = document.getElementById('latest-hiring');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -212,7 +217,7 @@ export function CareersPage({ navigate, onOpenModal }) {
                       {/* Right Apply CTA */}
                       <button
                         type="button"
-                        onClick={() => onOpenModal('apply', `Apply: ${job.title}`, job.title)}
+                        onClick={() => onApplyJob(job)}
                         className="inline-flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#06244D] text-white font-bold text-[8.5px] sm:text-xs whitespace-nowrap hover:bg-[#00A8E8] hover:text-[#03152E] transition-colors shrink-0 cursor-pointer"
                       >
                         Apply Now <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
