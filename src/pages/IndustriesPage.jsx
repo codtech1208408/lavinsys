@@ -50,47 +50,47 @@ export function IndustriesPage({ navigate }) {
 
       <div className="relative z-20 -mt-4 sm:-mt-6 bg-white rounded-t-[22px] sm:rounded-t-[32px]">
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-3 pb-7 sm:py-8">
-          <div className="grid grid-cols-2 gap-2 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
             {SERVICES_DATA.map((svc, idx) => (
               <Reveal key={svc.id} delay={idx * 50} className="h-full">
                 <div
                   onClick={() =>
                     svc.routePage ? navigate(svc.routePage) : navigate('service-detail', svc.id)
                   }
-                  className="group relative h-full overflow-hidden bg-gradient-to-r from-[#F4F9FF] via-[#EDF5FF] to-[#E6F1FF] border border-[#D8EBFF] rounded-xl sm:rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-stretch justify-between min-h-[118px] sm:min-h-[158px] cursor-pointer"
+                  className="group relative h-full overflow-hidden bg-gradient-to-r from-[#F4F9FF] via-[#EDF5FF] to-[#E6F1FF] border border-[#D8EBFF] rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-stretch justify-between min-h-[128px] sm:min-h-[164px] cursor-pointer"
                 >
-                  {/* Right Blended Photo */}
-                  <div className="absolute inset-y-0 right-0 w-[44%] sm:w-[46%] pointer-events-none">
+                  {/* Right Vivid Photo */}
+                  <div className="absolute inset-y-0 right-0 w-[42%] sm:w-[44%] pointer-events-none">
                     <img
                       src={INDUSTRY_IMAGES[svc.id] || svc.image}
                       alt={svc.shortTitle}
                       style={{
-                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 35%, black 75%)',
-                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 35%, black 75%)',
+                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 14%, black 26%)',
+                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 14%, black 26%)',
                       }}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
                   {/* Left Content */}
-                  <div className="relative z-10 p-2.5 sm:p-5 flex flex-col justify-between max-w-[66%] sm:max-w-[60%]">
+                  <div className="relative z-10 p-3.5 sm:p-5 flex flex-col justify-between max-w-[60%] sm:max-w-[58%]">
                     <div>
-                      <div className="flex items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2">
-                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#DFEEFF] text-[#0D62C9] flex items-center justify-center shrink-0">
+                      <div className="flex items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#DFEEFF] text-[#0D62C9] flex items-center justify-center shrink-0">
                           <DynamicIcon name={svc.iconName} className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
-                        <h2 className="text-[10px] sm:text-base font-extrabold text-[#062246] leading-tight group-hover:text-[#0066CC] transition-colors">
+                        <h2 className="text-xs sm:text-base font-extrabold text-[#062246] leading-tight group-hover:text-[#0066CC] transition-colors">
                           {svc.shortTitle}
                         </h2>
                       </div>
-                      <p className="text-[7.5px] sm:text-xs text-slate-600 leading-[1.28] sm:leading-relaxed line-clamp-3">
+                      <p className="text-[10px] sm:text-xs text-[#1E3A5F] font-medium leading-snug sm:leading-relaxed">
                         {svc.shortDesc}
                       </p>
                     </div>
 
-                    <div className="mt-2 sm:mt-3">
-                      <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#DCEBFF] text-[#062246] group-hover:bg-[#0D62C9] group-hover:text-white inline-flex items-center justify-center transition-colors">
-                        <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <div className="mt-2.5 sm:mt-3">
+                      <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#DCEBFF] text-[#062246] group-hover:bg-[#0D62C9] group-hover:text-white inline-flex items-center justify-center transition-colors">
+                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </span>
                     </div>
                   </div>
