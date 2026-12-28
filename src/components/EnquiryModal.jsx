@@ -72,7 +72,7 @@ export function EnquiryModal({ modal, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 z-10 p-1.5 rounded-full text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-30 p-1.5 rounded-full text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>

@@ -103,10 +103,9 @@ export default function App() {
   }, [currentPage, selectedServiceId]);
 
   const closeModal = useCallback(() => {
+    setModal((prev) => ({ ...prev, open: false }));
     if (window.history.state?.modalOpen) {
       window.history.back();
-    } else {
-      setModal((prev) => ({ ...prev, open: false }));
     }
   }, []);
 
