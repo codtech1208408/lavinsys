@@ -21,7 +21,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dev.jpg?v=3',
+    image: '/images/career-dev.jpg?v=4',
     Icon: Code2,
   },
   {
@@ -31,7 +31,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '1 – 3 Years',
-    image: '/images/career-hr.jpg?v=3',
+    image: '/images/career-hr.jpg?v=4',
     Icon: Users,
   },
   {
@@ -41,7 +41,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '2 – 4 Years',
-    image: '/images/career-tpo.jpg?v=3',
+    image: '/images/career-tpo.jpg?v=4',
     Icon: GraduationCap,
   },
   {
@@ -51,7 +51,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dm.jpg?v=3',
+    image: '/images/career-dm.jpg?v=4',
     Icon: Megaphone,
   },
   {
@@ -61,7 +61,7 @@ const HIRING_ROLES = [
     location: 'Pan India',
     type: 'Full-time',
     exp: '1 – 4 Years',
-    image: '/images/career-bd.jpg?v=3',
+    image: '/images/career-bd.jpg?v=4',
     Icon: TrendingUp,
   },
 ];
@@ -189,7 +189,7 @@ export function CareersPage({ navigate, onApplyJob }) {
                   <Reveal key={job.title} delay={idx * 55}>
                     <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4">
                       {/* Left Rounded Thumbnail */}
-                      <div className="relative w-[112px] sm:w-52 lg:w-60 aspect-[268/108] rounded-lg sm:rounded-xl shrink-0 overflow-hidden">
+                      <div className="relative w-[124px] sm:w-56 lg:w-64 aspect-[260/98] rounded-lg sm:rounded-xl shrink-0 overflow-hidden">
                         <img
                           src={job.image}
                           alt={job.title}
