@@ -5,7 +5,7 @@ export function LavinsysLogo({ variant = 'header', showTagline = false }) {
     return (
       <div className="flex flex-col items-center text-center select-none">
         <img
-          src="/images/lavinsys-logo.png"
+          src="/images/lavinsys-logo.png?v=2"
           alt="LAVINSYS INDIA PRIVATE LIMITED"
           className="w-64 sm:w-80 h-auto object-contain drop-shadow-[0_10px_28px_rgba(0,210,255,0.3)]"
         />
@@ -16,9 +16,9 @@ export function LavinsysLogo({ variant = 'header', showTagline = false }) {
   return (
     <div className="flex items-center gap-1.5 sm:gap-3 select-none min-w-0">
       <img
-        src="/images/lavinsys-logo.png"
+        src="/images/lavinsys-logo.png?v=2"
         alt="LAVINSYS INDIA PRIVATE LIMITED"
-        className="h-14 sm:h-[72px] lg:h-20 w-auto max-w-[54vw] sm:max-w-none object-contain shrink-0 brightness-105 contrast-105"
+        className="h-10 sm:h-12 lg:h-14 w-auto max-w-[46vw] sm:max-w-none object-contain shrink-0 brightness-105 contrast-105"
       />
       {showTagline && (
         <>

@@ -5,8 +5,8 @@ export function SplashScreen({ onComplete }) {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFading(true), 1750);
-    const doneTimer = setTimeout(() => onComplete(), 2250);
+    const fadeTimer = setTimeout(() => setFading(true), 3200);
+    const doneTimer = setTimeout(() => onComplete(), 3700);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
@@ -47,13 +47,14 @@ export function SplashScreen({ onComplete }) {
         </defs>
       </svg>
 
-      {/* Center Logo & Loading Dots */}
+      {/* Center Logo & Loading Ring */}
       <div className="relative z-10 flex flex-col items-center px-6 animate-splash-logo">
         <LavinsysLogo variant="splash" />
-        <div className="mt-10 flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#00D2FF]/60 splash-dot-1" />
-          <span className="w-3 h-3 rounded-full bg-[#00D2FF] shadow-[0_0_14px_#00D2FF] splash-dot-2" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#00D2FF]/60 splash-dot-3" />
+        <div className="mt-8 flex flex-col items-center gap-2.5">
+          <div className="w-9 h-9 rounded-full border-[3px] border-[#00D2FF]/20 border-t-[#00D2FF] animate-spin shadow-[0_0_16px_rgba(0,210,255,0.35)]" />
+          <span className="text-xs sm:text-sm font-medium tracking-wider text-blue-100/85">
+            Loading...
+          </span>
         </div>
       </div>
 
