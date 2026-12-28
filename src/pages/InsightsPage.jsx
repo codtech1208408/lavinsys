@@ -70,7 +70,7 @@ const INSIGHTS_LIST = [
       'Rapid shifts in tools and domain standards mean lifelong learning is essential for sustainable career progression. Bite-sized hybrid modules and mentor-led labs help teams stay current without pausing productivity.',
     date: 'Dec 15, 2026',
     readTime: '4 min read',
-    image: '/images/insights-learning.jpg?v=2',
+    image: '/images/insights-learning.jpg?v=3',
   },
   {
     id: 'workforce-trends',
