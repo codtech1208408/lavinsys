@@ -44,6 +44,7 @@ export const PORTAL_JOBS = [
     experience: '2 – 5 Years',
     salary: '₹6.0 – 12.0 LPA',
     type: 'Full Time',
+    image: '/images/career-dev.jpg?v=4',
     bullets: [
       'Develop and maintain scalable web applications',
       'Collaborate with cross-functional engineering teams',
@@ -59,6 +60,7 @@ export const PORTAL_JOBS = [
     experience: '1 – 4 Years',
     salary: '₹6 – 10 LPA',
     type: 'Full Time',
+    image: '/images/it-software.jpg',
     bullets: [
       'Develop and maintain web applications',
       'Collaborate with cross-functional teams',
@@ -74,6 +76,7 @@ export const PORTAL_JOBS = [
     experience: '0 – 3 Years',
     salary: '₹3.6 – 5.4 LPA',
     type: 'Full Time',
+    image: '/images/hc-nursing.jpg',
     bullets: [
       'Provide compassionate patient care and clinical support',
       'Coordinate with physicians and ward teams',
@@ -89,6 +92,7 @@ export const PORTAL_JOBS = [
     experience: '1 – 3 Years',
     salary: '₹3.2 – 5.0 LPA',
     type: 'Full Time',
+    image: '/images/ddugky-card.jpg?v=12',
     bullets: [
       'Coordinate vocational training batches and trainers',
       'Track learner attendance, assessments and certification',
@@ -104,6 +108,7 @@ export const PORTAL_JOBS = [
     experience: '2 – 4 Years',
     salary: '₹4.5 – 7.0 LPA',
     type: 'Full Time',
+    image: '/images/career-tpo.jpg?v=4',
     bullets: [
       'Conduct industry-ready training and mock interviews',
       'Build hiring partnerships with corporate employers',
@@ -119,6 +124,7 @@ export const PORTAL_JOBS = [
     experience: '2 – 5 Years',
     salary: '₹4.8 – 7.2 LPA',
     type: 'Full Time',
+    image: '/images/csr-ddugky.jpg',
     bullets: [
       'Plan and execute community & livelihood CSR initiatives',
       'Coordinate with local stakeholders and NGO partners',
@@ -134,6 +140,7 @@ export const PORTAL_JOBS = [
     experience: '1 – 3 Years',
     salary: '₹3.5 – 5.5 LPA',
     type: 'Full Time',
+    image: '/images/career-hr.jpg?v=4',
     bullets: [
       'Manage end-to-end talent sourcing and recruitment',
       'Drive employee engagement and onboarding programs',
@@ -149,6 +156,7 @@ export const PORTAL_JOBS = [
     experience: '2 – 5 Years',
     salary: '₹4.5 – 7.5 LPA',
     type: 'Full Time',
+    image: '/images/career-dm.jpg?v=4',
     bullets: [
       'Plan, execute and optimize multi-channel digital campaigns',
       'Grow brand awareness and lead generation funnels',
@@ -164,6 +172,7 @@ export const PORTAL_JOBS = [
     experience: '1 – 4 Years',
     salary: '₹4.0 – 8.0 LPA',
     type: 'Full Time',
+    image: '/images/career-bd.jpg?v=4',
     bullets: [
       'Identify new enterprise and institutional partnerships',
       'Build long-term client relationships across domains',

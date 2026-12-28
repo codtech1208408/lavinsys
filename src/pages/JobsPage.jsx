@@ -457,9 +457,13 @@ export function JobsPage({
                     key={job.id}
                     className="bg-[#F6FAFF] border border-[#D8EBFF] rounded-2xl p-3 sm:p-4 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#E1EFFD] text-[#0D62C9] flex items-center justify-center shrink-0">
-                        <Briefcase className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                      <div className="w-20 h-14 sm:w-32 sm:h-20 rounded-xl overflow-hidden shrink-0 shadow-xs bg-[#041B3B]">
+                        <img
+                          src={job.image}
+                          alt={job.title}
+                          className="w-full h-full object-cover object-top"
+                        />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
