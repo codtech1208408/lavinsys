@@ -185,7 +185,7 @@ export function JobsPage({
             <h2 className="text-xs sm:text-sm font-extrabold text-[#062246] mb-2">
               Filter by Industry
             </h2>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2.5">
+            <div className="flex flex-nowrap items-center gap-1 sm:gap-2.5">
               {INDUSTRY_FILTERS.map(({ id, label, Icon }) => {
                 const active = industryFilter === id;
                 return (
@@ -193,13 +193,13 @@ export function JobsPage({
                     key={id}
                     type="button"
                     onClick={() => setIndustryFilter(id)}
-                    className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-bold border transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-4 py-1 sm:py-2 rounded-full text-[6.8px] sm:text-xs font-bold border whitespace-nowrap transition-all cursor-pointer ${
                       active
                         ? 'bg-[#0D62C9] border-[#0D62C9] text-white shadow-sm'
                         : 'bg-[#F3F9FF] border-[#D8EBFF] text-[#062246] hover:border-[#00A8E8]'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
                     {label}
                   </button>
                 );
