@@ -21,7 +21,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dev.jpg?v=2',
+    image: '/images/career-dev.jpg?v=3',
     Icon: Code2,
   },
   {
@@ -31,7 +31,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '1 – 3 Years',
-    image: '/images/career-hr.jpg?v=2',
+    image: '/images/career-hr.jpg?v=3',
     Icon: Users,
   },
   {
@@ -41,7 +41,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad',
     type: 'Full-time',
     exp: '2 – 4 Years',
-    image: '/images/career-tpo.jpg?v=2',
+    image: '/images/career-tpo.jpg?v=3',
     Icon: GraduationCap,
   },
   {
@@ -51,7 +51,7 @@ const HIRING_ROLES = [
     location: 'Hyderabad / Remote',
     type: 'Full-time',
     exp: '2 – 5 Years',
-    image: '/images/career-dm.jpg?v=2',
+    image: '/images/career-dm.jpg?v=3',
     Icon: Megaphone,
   },
   {
@@ -61,7 +61,7 @@ const HIRING_ROLES = [
     location: 'Pan India',
     type: 'Full-time',
     exp: '1 – 4 Years',
-    image: '/images/career-bd.jpg?v=2',
+    image: '/images/career-bd.jpg?v=3',
     Icon: TrendingUp,
   },
 ];
@@ -187,21 +187,21 @@ export function CareersPage({ navigate, onApplyJob }) {
                 const Icon = job.Icon;
                 return (
                   <Reveal key={job.title} delay={idx * 55}>
-                    <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex items-stretch">
-                      {/* Left Full-Height Thumbnail + Corner Icon Badge */}
-                      <div className="relative w-[82px] sm:w-44 lg:w-52 shrink-0 bg-[#041B3B] overflow-hidden">
+                    <div className="bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-2 sm:gap-4">
+                      {/* Left Rounded Thumbnail matching reference exactly */}
+                      <div className="relative w-[92px] sm:w-48 lg:w-56 aspect-[268/108] rounded-lg sm:rounded-xl shrink-0 bg-[#041B3B] overflow-hidden shadow-xs">
                         <img
                           src={job.image}
                           alt={job.title}
-                          className="w-full h-full object-cover object-top"
+                          className="w-full h-full object-cover object-center"
                         />
-                        <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 w-5 h-5 sm:w-7 sm:h-7 rounded-md bg-gradient-to-br from-[#1677FF] to-[#0052CC] text-white border border-white/80 shadow-sm flex items-center justify-center">
+                        <div className="absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 w-5 h-5 sm:w-7 sm:h-7 rounded-md bg-gradient-to-br from-[#1677FF] to-[#0052CC] text-white border border-white/80 shadow-sm flex items-center justify-center">
                           <Icon className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
                         </div>
                       </div>
 
                       {/* Middle Details + Right Apply CTA */}
-                      <div className="flex-1 min-w-0 p-2 sm:p-3.5 flex items-center justify-between gap-1.5 sm:gap-4">
+                      <div className="flex-1 min-w-0 flex items-center justify-between gap-1.5 sm:gap-4">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                             <h3 className="text-[10px] sm:text-base lg:text-lg font-extrabold text-[#062246] leading-tight">
