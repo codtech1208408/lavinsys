@@ -32,7 +32,7 @@ const NEWS_ARTICLES = [
       'LAVINSYS INDIA PRIVATE LIMITED has been honored with the Best Workforce Development Partner 2026 award for delivering industry-aligned training, placement support, and community skilling initiatives across India.',
     date: 'Dec 22, 2026',
     readTime: '4 min read',
-    image: '/images/news-award.jpg',
+    image: '/images/news-award.jpg?v=2',
   },
   {
     id: 'training-program',
@@ -45,7 +45,7 @@ const NEWS_ARTICLES = [
       'Our latest Industry-Ready Training Program brought together experienced practitioners and aspiring professionals for intensive hands-on workshops, live project reviews, and direct placement readiness mentoring.',
     date: 'Dec 18, 2026',
     readTime: '5 min read',
-    image: '/images/news-training.jpg',
+    image: '/images/news-training.jpg?v=2',
   },
   {
     id: 'strategic-partnership',
@@ -58,7 +58,7 @@ const NEWS_ARTICLES = [
       'Through new strategic industry collaborations across IT, healthcare, and corporate operations, LAVINSYS is expanding direct hiring pipelines and verified internship tracks for graduates and skilled professionals.',
     date: 'Dec 15, 2026',
     readTime: '3 min read',
-    image: '/images/news-partnership.jpg',
+    image: '/images/news-partnership.jpg?v=2',
   },
   {
     id: 'internship-expansion',
@@ -71,7 +71,7 @@ const NEWS_ARTICLES = [
       'With expanding hubs across multiple Indian cities and remote hybrid tracks, LAVINSYS now offers structured real-time project internships complete with offer letters, mentorship, and verified completion certificates.',
     date: 'Dec 12, 2026',
     readTime: '4 min read',
-    image: '/images/news-internship.jpg',
+    image: '/images/news-internship.jpg?v=2',
   },
   {
     id: 'csr-ddugky-milestone',
