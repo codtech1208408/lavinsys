@@ -12,7 +12,7 @@ const INDUSTRY_IMAGES = {
   'csr-ddugky': '/images/csr-card.jpg',
   'skill-development': '/images/internship-team.jpg',
   'social-services': '/images/social-services.jpg',
-  'digital-learning': '/images/dl-lms.jpg',
+  jobs: '/images/healthcare.jpg',
   internships: '/images/ddugky-card.jpg',
 };
 
@@ -54,7 +54,9 @@ export function IndustriesPage({ navigate }) {
             {SERVICES_DATA.map((svc, idx) => (
               <Reveal key={svc.id} delay={idx * 50} className="h-full">
                 <div
-                  onClick={() => navigate('service-detail', svc.id)}
+                  onClick={() =>
+                    svc.routePage ? navigate(svc.routePage) : navigate('service-detail', svc.id)
+                  }
                   className="group relative h-full overflow-hidden bg-gradient-to-r from-[#F4F9FF] via-[#EDF5FF] to-[#E6F1FF] border border-[#D8EBFF] rounded-xl sm:rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-stretch justify-between min-h-[118px] sm:min-h-[158px] cursor-pointer"
                 >
                   {/* Right Blended Photo */}

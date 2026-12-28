@@ -67,9 +67,12 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
                     <button
                       key={svc.id}
                       type="button"
-                      onClick={() => handleNav('service-detail', svc.id)}
+                      onClick={() =>
+                        svc.routePage ? handleNav(svc.routePage) : handleNav('service-detail', svc.id)
+                      }
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-                        currentPage === 'service-detail' && selectedServiceId === svc.id
+                        (svc.routePage && currentPage === svc.routePage) ||
+                        (currentPage === 'service-detail' && selectedServiceId === svc.id)
                           ? 'bg-[#00C6FF]/20 text-[#00D2FF]'
                           : 'text-blue-100/90 hover:bg-white/10 hover:text-white'
                       }`}
@@ -249,9 +252,12 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
                   <button
                     key={svc.id}
                     type="button"
-                    onClick={() => handleNav('service-detail', svc.id)}
+                    onClick={() =>
+                      svc.routePage ? handleNav(svc.routePage) : handleNav('service-detail', svc.id)
+                    }
                     className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer ${
-                      currentPage === 'service-detail' && selectedServiceId === svc.id
+                      (svc.routePage && currentPage === svc.routePage) ||
+                      (currentPage === 'service-detail' && selectedServiceId === svc.id)
                         ? 'bg-[#00C6FF]/20 text-[#00D2FF] font-semibold'
                         : 'text-blue-100/85 hover:bg-white/10'
                     }`}

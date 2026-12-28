@@ -45,7 +45,9 @@ export function ServicesPage({ navigate }) {
             {SERVICES_DATA.map((svc, idx) => (
               <Reveal key={svc.id} delay={idx * 55} className="h-full">
                 <div
-                  onClick={() => navigate('service-detail', svc.id)}
+                  onClick={() =>
+                    svc.routePage ? navigate(svc.routePage) : navigate('service-detail', svc.id)
+                  }
                   className="group relative bg-lavinsys-card border border-[#D8EBFF] rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex flex-col h-full cursor-pointer"
                 >
                 {/* Top Image */}
