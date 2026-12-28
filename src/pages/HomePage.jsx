@@ -379,26 +379,25 @@ export function HomePage({ navigate, onOpenModal }) {
                   </div>
                 </div>
 
-                {/* Right Blended Photo with Curved Cyan/Light Wave */}
-                <div className="absolute inset-y-0 right-0 w-[48%] sm:w-[50%] lg:w-[46%] pointer-events-none">
+                {/* Right Blended Photo with Slim Curved Wave */}
+                <div className="absolute inset-y-0 right-0 w-[44%] sm:w-[45%] lg:w-[42%] pointer-events-none">
                   <img
                     src={image}
                     alt={title}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                  {/* Soft curved wave mask from left */}
                   <svg
-                    viewBox="0 0 120 180"
+                    viewBox="0 0 60 180"
                     fill="none"
-                    className="absolute inset-y-0 -left-1 h-full w-20 sm:w-32 pointer-events-none"
+                    className="absolute inset-y-0 -left-px h-full w-7 sm:w-12 pointer-events-none"
                     preserveAspectRatio="none"
                   >
                     <path
-                      d="M0 0H78C38 55 24 125 0 180V0Z"
+                      d="M0 0H42C18 55 12 125 0 180V0Z"
                       fill="#EDF6FF"
                     />
                     <path
-                      d="M78 0C38 55 24 125 0 180H26C52 128 68 58 104 0H78Z"
+                      d="M42 0C18 55 12 125 0 180H12C26 126 34 58 54 0H42Z"
                       fill="#BAE6FD"
                       fillOpacity="0.65"
                     />
