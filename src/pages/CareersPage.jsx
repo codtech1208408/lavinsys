@@ -153,7 +153,7 @@ export function CareersPage({ navigate, onApplyJob }) {
                   <path d="M51 31L58 35" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
                 </svg>
 
-                <div className="font-extrabold text-[11px] sm:text-xl whitespace-nowrap shrink-0">
+                <div className="font-extrabold text-sm sm:text-2xl lg:text-3xl whitespace-nowrap shrink-0">
                   We Are <span className="text-[#00D2FF]">Hiring!</span>
                 </div>
 
