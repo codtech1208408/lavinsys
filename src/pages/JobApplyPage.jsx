@@ -762,11 +762,11 @@ export function JobApplyPage({
                 <label className="block text-[11px] sm:text-xs font-bold text-[#062246] mb-1.5">
                   Upload Resume <span className="text-red-500">*</span>
                 </label>
-                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#8CC3FF] bg-white px-4 py-4 text-center cursor-pointer hover:border-[#0088CC] transition-colors">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm text-[#062246] font-semibold">
-                    <Upload className="w-4 h-4 text-[#0D62C9]" />
+                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#8CC3FF] bg-white px-2 sm:px-4 py-4 text-center cursor-pointer hover:border-[#0088CC] transition-colors">
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-sm text-[#062246] font-semibold whitespace-nowrap">
+                    <Upload className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D62C9] shrink-0" />
                     {resumeName ? (
-                      <span className="text-emerald-700 font-bold">{resumeName}</span>
+                      <span className="text-emerald-700 font-bold truncate max-w-[220px] sm:max-w-none">{resumeName}</span>
                     ) : (
                       <span>
                         Drag &amp; drop your resume here or{' '}
