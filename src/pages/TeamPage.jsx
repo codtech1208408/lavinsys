@@ -8,13 +8,13 @@ const LEADERSHIP = [
     name: 'Harish Neelam',
     role: 'Founder & CEO',
     bio: 'Driving the vision and growth of LAVINSYS with a focus on talent, technology and impact.',
-    image: '/images/team-harish.jpg?v=2',
+    image: '/images/team-harish.jpg?v=3',
   },
   {
     name: 'Vishnu Dammala',
     role: 'Co-Founder & CEO',
     bio: 'Leading operations, innovation and strategic partnerships to create scalable opportunities.',
-    image: '/images/team-vishnu.jpg?v=2',
+    image: '/images/team-vishnu.jpg?v=3',
   },
 ];
 
