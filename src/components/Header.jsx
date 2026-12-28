@@ -143,6 +143,18 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
 
             <button
               type="button"
+              onClick={() => handleNav('industries')}
+              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                currentPage === 'industries'
+                  ? 'text-[#00D2FF] bg-white/10'
+                  : 'text-white/90 hover:text-[#00D2FF] hover:bg-white/5'
+              }`}
+            >
+              Our Industries
+            </button>
+
+            <button
+              type="button"
               onClick={() => handleNav('support')}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 currentPage === 'support'
@@ -298,6 +310,16 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
               }`}
             >
               Insights
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('industries')}
+              className={`w-full text-left px-4 py-3 rounded-xl font-semibold text-sm transition-colors cursor-pointer ${
+                currentPage === 'industries' ? 'bg-[#00C6FF]/20 text-[#00D2FF]' : 'hover:bg-white/10'
+              }`}
+            >
+              Our Industries
             </button>
 
             <button

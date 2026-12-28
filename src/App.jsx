@@ -12,6 +12,7 @@ import { TeamPage } from './pages/TeamPage';
 import { CareersPage } from './pages/CareersPage';
 import { NewsPage } from './pages/NewsPage';
 import { InsightsPage } from './pages/InsightsPage';
+import { IndustriesPage } from './pages/IndustriesPage';
 import { SupportPage } from './pages/SupportPage';
 import { CoursesPage } from './pages/CoursesPage';
 import { JobsPage } from './pages/JobsPage';
@@ -143,6 +144,7 @@ export default function App() {
       careers: 'Careers at LAVINSYS — LAVINSYS INDIA PRIVATE LIMITED',
       news: 'Our News — LAVINSYS INDIA PRIVATE LIMITED',
       insights: 'Insights — LAVINSYS INDIA PRIVATE LIMITED',
+      industries: 'Our Industries — LAVINSYS INDIA PRIVATE LIMITED',
       support: 'Support — LAVINSYS INDIA PRIVATE LIMITED',
       courses: 'Online Courses — LAVINSYS INDIA PRIVATE LIMITED',
       jobs: 'Jobs & Placements — LAVINSYS INDIA PRIVATE LIMITED',
@@ -179,6 +181,7 @@ export default function App() {
         )}
         {currentPage === 'news' && <NewsPage />}
         {currentPage === 'insights' && <InsightsPage />}
+        {currentPage === 'industries' && <IndustriesPage navigate={navigate} />}
         {currentPage === 'support' && <SupportPage onOpenModal={openModal} />}
         {currentPage === 'courses' && <CoursesPage onOpenModal={openModal} />}
         {currentPage === 'jobs' && (
