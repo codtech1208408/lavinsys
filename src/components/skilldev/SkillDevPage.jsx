@@ -114,18 +114,17 @@ export function SkillDevPage({
               </p>
             </div>
 
-            {/* Laptop + Graduation Cap Graphic */}
-            <div className="relative w-32 h-28 sm:w-48 sm:h-36 shrink-0 animate-float-slow">
-              <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#0A3A75]/80 to-[#062246]/90 border border-[#00D2FF]/25 flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
-                <div className="absolute -top-3 -right-3 w-12 h-12 rounded-full bg-[#00D2FF]/20 blur-md" />
-                <div className="w-16 sm:w-24 h-11 sm:h-14 rounded-lg bg-[#041836] border-2 border-[#38BDF8]/60 flex items-center justify-center shadow-inner">
-                  <span className="text-[#00D2FF] font-extrabold text-sm sm:text-xl">&lt;/&gt;</span>
-                </div>
-                <div className="w-20 sm:w-28 h-2 rounded-b-md bg-slate-300/80 mt-0.5" />
-                <span className="mt-1 text-[9px] sm:text-[10px] font-bold text-[#00D2FF] tracking-wide">
-                  SKILL LABS
-                </span>
-              </div>
+            {/* Laptop + Graduation Cap Illustration */}
+            <div className="relative w-36 h-28 sm:w-56 sm:h-40 shrink-0 animate-float-slow pointer-events-none">
+              <img
+                src="/images/skill-hero-laptop.jpg"
+                alt="Training Programs"
+                style={{
+                  maskImage: 'radial-gradient(ellipse at center, black 55%, transparent 96%)',
+                  WebkitMaskImage: 'radial-gradient(ellipse at center, black 55%, transparent 96%)',
+                }}
+                className="w-full h-full object-contain"
+              />
             </div>
           </div>
 
