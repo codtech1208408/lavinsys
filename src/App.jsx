@@ -17,6 +17,9 @@ import { SupportPage } from './pages/SupportPage';
 import { CoursesPage } from './pages/CoursesPage';
 import { JobsPage } from './pages/JobsPage';
 import { JobApplyPage } from './pages/JobApplyPage';
+import { SkillDevPage } from './components/skilldev/SkillDevPage';
+import { StudentAuthPage } from './components/skilldev/StudentAuthPage';
+import { StudentPanel } from './components/skilldev/StudentPanel';
 
 function readStorage(key, fallback) {
   try {
@@ -35,6 +38,9 @@ export default function App() {
   const [candidates, setCandidates] = useState(() => readStorage('lavinsys_candidates', []));
   const [currentUser, setCurrentUser] = useState(() => readStorage('lavinsys_current_user', null));
   const [applications, setApplications] = useState(() => readStorage('lavinsys_applications', []));
+  const [studentUser, setStudentUser] = useState(() => readStorage('lavinsys_student_user', null));
+  const [skillSubView, setSkillSubView] = useState('programs'); // 'programs' | 'auth' | 'portal'
+  const [selectedSkillProgram, setSelectedSkillProgram] = useState(null);
   const [modal, setModal] = useState({
     open: false,
     mode: 'register',
@@ -78,6 +84,8 @@ export default function App() {
     if (serviceId) {
       setSelectedServiceId(serviceId);
     }
+    setSkillSubView('programs');
+    setSelectedSkillProgram(null);
     setModal((prev) => (prev.open ? { ...prev, open: false } : prev));
     window.history.pushState(
       { page, serviceId: serviceId || selectedServiceId, modalOpen: false },
@@ -204,6 +212,60 @@ export default function App() {
     document.title = titles[currentPage] || titles.home;
   }, [currentPage]);
 
+  const isSkillDevFullScreen =
+    currentPage === 'service-detail' &&
+    selectedServiceId === 'skill-development' &&
+    (skillSubView === 'auth' || skillSubView === 'portal');
+
+  const handleOpenStudentAuth = useCallback(() => {
+    if (studentUser) {
+      setSkillSubView('portal');
+    } else {
+      setSkillSubView('auth');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [studentUser]);
+
+  const handleStudentLoginSuccess = useCallback((userObj) => {
+    setStudentUser(userObj);
+    localStorage.setItem('lavinsys_student_user', JSON.stringify(userObj));
+    setSkillSubView('portal');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleStudentLogout = useCallback(() => {
+    setStudentUser(null);
+    localStorage.removeItem('lavinsys_student_user');
+    setSkillSubView('auth');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  if (isSkillDevFullScreen) {
+    return (
+      <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-white text-[#062246]">
+        {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+        {skillSubView === 'auth' ? (
+          <StudentAuthPage
+            onAuthSuccess={handleStudentLoginSuccess}
+            onBack={() => setSkillSubView('programs')}
+          />
+        ) : (
+          <StudentPanel
+            studentUser={
+              studentUser || {
+                name: 'Rohit Kumar',
+                email: 'rohit.kumar@email.com',
+                mobile: '+91 98765 43210',
+              }
+            }
+            onLogout={handleStudentLogout}
+            onExitToSkillDev={() => setSkillSubView('programs')}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip flex flex-col bg-white text-[#062246]">
       {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
@@ -213,12 +275,26 @@ export default function App() {
         selectedServiceId={selectedServiceId}
         navigate={navigate}
         onOpenModal={openModal}
+        onOpenStudentAuth={handleOpenStudentAuth}
+        studentUser={studentUser}
       />
 
       <main className="flex-1 pt-[76px] sm:pt-[92px]">
         {currentPage === 'home' && <HomePage navigate={navigate} onOpenModal={openModal} />}
         {currentPage === 'services' && <ServicesPage navigate={navigate} />}
-        {currentPage === 'service-detail' && (
+        {currentPage === 'service-detail' && selectedServiceId === 'skill-development' && (
+          <SkillDevPage
+            navigate={navigate}
+            selectedProgram={selectedSkillProgram}
+            onSelectProgram={(prog) => {
+              setSelectedSkillProgram(prog);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenLogin={handleOpenStudentAuth}
+            onEnrollClick={() => handleOpenStudentAuth()}
+          />
+        )}
+        {currentPage === 'service-detail' && selectedServiceId !== 'skill-development' && (
           <ServiceDetailPage
             serviceId={selectedServiceId}
             navigate={navigate}

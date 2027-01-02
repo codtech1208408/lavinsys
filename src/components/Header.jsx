@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
-import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, User } from 'lucide-react';
 import { LavinsysLogo } from './LavinsysLogo';
 import { SERVICES_DATA } from '../data/siteData';
 
-export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }) {
+export function Header({
+  currentPage,
+  selectedServiceId,
+  navigate,
+  onOpenModal,
+  onOpenStudentAuth,
+  studentUser,
+}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const handleNav = (page, serviceId = null) => {
@@ -168,6 +175,17 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
               Support
             </button>
 
+            {currentPage === 'service-detail' && selectedServiceId === 'skill-development' && (
+              <button
+                type="button"
+                onClick={onOpenStudentAuth}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/25 text-xs font-bold text-white hover:bg-[#00C6FF] hover:text-[#03152E] transition-colors cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5" />
+                {studentUser ? 'Portal' : 'Login'}
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onOpenModal('register', 'Register with LAVINSYS')}
@@ -177,15 +195,27 @@ export function Header({ currentPage, selectedServiceId, navigate, onOpenModal }
             </button>
           </nav>
 
-          {/* Mobile / Tablet Hamburger Button */}
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open Navigation Menu"
-            className="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <Menu className="w-7 h-7" />
-          </button>
+          {/* Mobile / Tablet Actions */}
+          <div className="lg:hidden flex items-center gap-2">
+            {currentPage === 'service-detail' && selectedServiceId === 'skill-development' && (
+              <button
+                type="button"
+                onClick={onOpenStudentAuth}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/25 text-xs font-bold text-white hover:bg-[#00C6FF] hover:text-[#03152E] transition-colors cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5" />
+                {studentUser ? 'Portal' : 'Login'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open Navigation Menu"
+              className="p-2 rounded-xl text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Menu className="w-7 h-7" />
+            </button>
+          </div>
         </div>
       </header>
 
