@@ -114,16 +114,16 @@ export function SkillDevPage({
               </p>
             </div>
 
-            {/* Laptop + Graduation Cap Illustration */}
-            <div className="relative w-36 h-28 sm:w-56 sm:h-40 shrink-0 animate-float-slow pointer-events-none">
+            {/* Laptop + Graduation Cap Illustration (Seamless Blend) */}
+            <div className="relative w-40 h-32 sm:w-60 sm:h-44 -mr-2 sm:mr-0 shrink-0 animate-float-slow pointer-events-none">
               <img
                 src="/images/skill-hero-laptop.jpg"
                 alt="Training Programs"
                 style={{
-                  maskImage: 'radial-gradient(ellipse at center, black 55%, transparent 96%)',
-                  WebkitMaskImage: 'radial-gradient(ellipse at center, black 55%, transparent 96%)',
+                  maskImage: 'radial-gradient(closest-side, black 48%, rgba(0,0,0,0.6) 72%, transparent 94%)',
+                  WebkitMaskImage: 'radial-gradient(closest-side, black 48%, rgba(0,0,0,0.6) 72%, transparent 94%)',
                 }}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover mix-blend-lighten brightness-110"
               />
             </div>
           </div>
