@@ -90,26 +90,16 @@ export function SkillDevPage({
       <section className="bg-gradient-to-b from-[#03152E] via-[#041C3D] to-[#05234B] text-white pt-3 pb-8 sm:pt-5 sm:pb-12">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-blue-200/80">
-              <button
-                type="button"
-                onClick={() => navigate('home')}
-                className="inline-flex items-center gap-1 hover:text-[#00D2FF] transition-colors cursor-pointer"
-              >
-                <Home className="w-3.5 h-3.5" /> Home
-              </button>
-              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              <span className="text-white font-semibold">Training Programs</span>
-            </div>
-
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-blue-200/80 mb-4">
             <button
               type="button"
-              onClick={onOpenLogin}
-              className="sm:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-white hover:bg-[#00C6FF] hover:text-[#03152E] transition-colors cursor-pointer"
+              onClick={() => navigate('home')}
+              className="inline-flex items-center gap-1 hover:text-[#00D2FF] transition-colors cursor-pointer"
             >
-              <User className="w-3.5 h-3.5" /> Login
+              <Home className="w-3.5 h-3.5" /> Home
             </button>
+            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+            <span className="text-white font-semibold">Training Programs</span>
           </div>
 
           {/* Hero Row */}

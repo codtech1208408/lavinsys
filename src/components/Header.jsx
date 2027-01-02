@@ -28,9 +28,12 @@ export function Header({
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className="text-left focus:outline-none cursor-pointer"
+            className="text-left focus:outline-none cursor-pointer min-w-0"
           >
-            <LavinsysLogo variant="header" showTagline />
+            <LavinsysLogo
+              variant="header"
+              showTagline={!(currentPage === 'service-detail' && selectedServiceId === 'skill-development')}
+            />
           </button>
 
           {/* Desktop Navigation (Laptop & Desktop) */}
