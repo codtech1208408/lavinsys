@@ -103,8 +103,8 @@ export function SkillDevPage({
           </div>
 
           {/* Hero Row */}
-          <div className="flex items-center justify-between gap-4 mb-5">
-            <div className="max-w-[62%] sm:max-w-lg animate-hero-enter">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 mb-5">
+            <div className="max-w-[52%] sm:max-w-lg animate-hero-enter">
               <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
                 Our Training
                 <span className="block text-[#00D2FF]">Programs</span>
@@ -115,7 +115,7 @@ export function SkillDevPage({
             </div>
 
             {/* Laptop + Graduation Cap Illustration (Seamless Blend) */}
-            <div className="relative w-40 h-32 sm:w-60 sm:h-44 -mr-2 sm:mr-0 shrink-0 animate-float-slow pointer-events-none">
+            <div className="relative w-52 h-40 sm:w-80 sm:h-56 -mr-4 sm:mr-0 shrink-0 animate-float-slow pointer-events-none">
               <img
                 src="/images/skill-hero-laptop.jpg"
                 alt="Training Programs"
